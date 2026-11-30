@@ -1,0 +1,170 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner s=new Scanner(System.in);
+        String name=s.nextLine();
+        int age=s.nextInt();
+        s.nextLine();
+        String rollno=s.nextLine();
+        String name1 = s.nextLine();
+        int age1 = s.nextInt();
+        s.nextLine();
+        String rollno1 = s.nextLine();
+        Student mystudent=new Student();
+        mystudent.name=name;
+        mystudent.age=age;
+        mystudent.rollno=rollno;
+        mystudent.studentDetails();
+        Student mystudent1 = new Student();
+        mystudent1.name = name1;
+        mystudent1.age = age1;
+        mystudent1.rollno = rollno1;
+        mystudent1.studentDetails();
+
+        String ename=s.nextLine();
+        String eid=s.nextLine();
+        int salary=s.nextInt();
+        Employee e=new Employee();
+        e.name=ename;
+        e.eid=eid;
+        e.salary=salary;
+        e.employeedetails();
+
+        String brand=s.nextLine();
+        int speed=s.nextInt();
+        int price=s.nextInt();
+        Car c=new Car();
+        c.brand=brand;
+        c.speed=speed;
+        c.price=price;
+        c.drive();
+
+        String account=s.nextLine();
+        int bal=s.nextInt();
+        BA bank = new BA();
+        bank.acno=account;
+        bank.balance=bal;
+        bank.acdetails();
+
+        String brand=s.nextLine();
+        String model=s.nextLine();
+        int price=s.nextInt();
+        mobile phone=new mobile();
+        phone.brand=brand;
+        phone.model=model;
+        phone.price=price;
+        phone.phone();
+
+        int length=s.nextInt();
+        int breadth=s.nextInt();
+        Rectangle rect = new Rectangle();
+        rect.length = length;
+        rect.breadth = breadth;
+        rect.perimter();
+        rect.area();
+
+        // First book
+        Book b1 = new Book();
+        b1.title = "Java Programming";
+        b1.author = "James Gosling";
+        b1.price = 450.50;
+
+        // Second book
+        Book b2 = new Book();
+        b2.title = "Python Basics";
+        b2.author = "Guido";
+        b2.price = 350.00;
+
+        // Third book
+        Book b3 = new Book();
+        b3.title = "Data Structures";
+        b3.author = "Mark Allen";
+        b3.price = 550.00;
+
+        // Display details
+        System.out.println("Book 1 Details:");
+        b1.bookDetails();
+
+        System.out.println("\nBook 2 Details:");
+        b2.bookDetails();
+
+        System.out.println("\nBook 3 Details:");
+        b3.bookDetails();
+
+        
+    }
+}
+class Student{
+    String name;
+    int age;
+    String rollno;
+
+    void studentDetails(){
+        System.out.println(name);
+        System.out.println(age);
+        System.out.println(rollno);
+    }
+}
+
+class Employee{
+    String eid;
+    String name;
+    int salary;
+    void employeedetails(){
+        System.out.println(eid);
+        System.out.println(name);
+        System.out.println(salary);
+    }
+}
+
+class Car {
+    String brand;
+    int speed;
+    int price;
+
+    void drive() {
+        System.out.println(brand + " is driving at " + speed + " km/h."+"and its cost is"+price);
+    }
+}
+
+class BA{
+    String acno;
+    int balance;
+    void acdetails(){
+        System.out.println("This is my "+acno+" and it has "+balance+" balance");
+    }
+}
+
+class mobile{
+    String brand;
+    String model;
+    int price;
+    void phone(){
+        System.out.println("I want to buy "+brand+model+" and its price is "+price);
+    }
+}
+
+class Rectangle{
+    int length;
+    int breadth;
+    void perimter(){
+        int perimeter=2*(length+breadth);
+        System.out.println(perimeter);
+    }
+    void area(){
+        int area = length*breadth;
+        System.out.println(area);
+    }
+}
+
+class Book {
+    String title;
+    String author;
+    double price;
+
+    void bookDetails() {
+        System.out.println("Title: " + title);
+        System.out.println("Author: " + author);
+        System.out.println("Price: " + price);
+    }
+}
