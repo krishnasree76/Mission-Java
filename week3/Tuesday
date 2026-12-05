@@ -1,0 +1,139 @@
+import java.util.*;
+class Student {
+    String name;
+    String rollno;
+    int marks;
+
+    Student() {
+        System.out.println("Student object created");
+    }
+
+    void display() {
+        System.out.println("Name: " + name);
+        System.out.println("Roll No: " + rollno);
+        System.out.println("Marks: " + marks);
+    }
+}
+class Student{
+    String name;
+    String rollno;
+    int marks;
+    String subject;
+    Student(String name,String rollno,int marks){
+        this.name = name;
+        this.rollno = rollno;
+        this.marks = marks;
+    }
+    Student(String subject){
+        this.subject=subject;
+    }
+    void display(){
+        System.out.println(name);
+        System.out.println(rollno);
+        System.out.println(marks);
+        System.out.println(subject);
+    }
+}
+
+class Employee{
+    String name;
+    int salary;
+    Employee(String n,int s){
+        name=n;
+        salary=s;
+    }
+    void display(){
+        System.out.println("I am "+name+" and my salary "+salary);
+    }
+}
+class Rectangle{
+    int length;
+    int breadth;
+    Rectangle(int l,int b){
+        length=l;
+        breadth=b;
+    }
+    void area(){
+        int area=length*breadth;
+        System.out.println(area);
+    }
+    void perimeter(){
+        int perimeter=2*(length+breadth);
+        System.out.println(perimeter);
+    }
+}
+class Bank{
+    String acno;
+    int balance;
+    Bank(String acno,int balance){
+        this.acno=acno;
+        this.balance=balance;
+    }
+    void acdetails(){
+        System.out.println("A/c No: "+acno+" balance :"+balance);
+    }
+}
+
+class product{
+    String pname;
+    String weight;
+    double cost;
+    product(String name,String w,int c){
+        pname=name;
+        weight=w;
+        cost=c;
+    }
+    product(String pname,int weight,int cost){
+        this.pname=pname;
+        this.weight = String.valueOf(weight);
+        this.cost=cost;
+    }
+    product(String pname,int cost){
+        this.pname=pname;
+        this.cost=cost;
+    }
+    void pdetails(){
+        System.out.println(pname);
+        System.out.println(weight);
+        System.out.println(cost);
+    }
+}
+class Main {
+    public static void main(String args[]) {
+
+        Scanner s = new Scanner(System.in);
+
+        Student s1 = new Student("Sree","22b01a4609",75);
+        Student s2 = new Student("Hindi");
+        s1.display();
+        s2.display();
+
+        s1.name = s.nextLine();
+        s1.rollno = s.nextLine();
+        s1.marks = s.nextInt();
+
+        s1.display();
+        String n=s.nextLine();
+        int sal=s.nextInt();
+        Employee e1=new Employee(n,sal);
+        e1.display();
+
+        int length=s.nextInt();
+        int breadth=s.nextInt();
+        Rectangle rect= new Rectangle(length,breadth);
+        rect.area();
+        rect.perimeter();
+
+        String ac=s.nextLine();
+        int bal=s.nextInt();
+        Bank b1=new Bank(ac,bal);
+        b1.acdetails();
+
+        product p1=new product("apple","kg",500);
+        product p2=new product("mango",500,600);
+        product p3=new product("chicken",300);
+        p1.pdetails();
+        p2.pdetails();
+        p3.pdetails();
+    }
+}
