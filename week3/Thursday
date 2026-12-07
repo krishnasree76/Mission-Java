@@ -1,0 +1,123 @@
+
+class Student {
+
+    // 1. Static variable – shared by all objects
+    static String college = "Shri Vishnu Engineering College";
+
+    // 2. Instance variables – each object has its own values
+    String name;
+    int age;
+
+    // 3. Static counter to count the number of objects
+    static int count = 0;
+
+    // Constructor
+    Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+
+        // Increment counter whenever an object is created
+        count++;
+    }
+
+    // 4. Static method – can be called using class name
+    static void welcome() {
+        System.out.println("Welcome to Java Programming!");
+    }
+
+    // 5. Instance method – works with individual object data
+    void display() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("College: " + college);
+    }
+
+    // 6. Static method to display total objects
+    static void displayCount() {
+        System.out.println("Total Students: " + count);
+    }
+
+    // 7. Static block – executes only once when class loads
+    static {
+        System.out.println("Static block executed!");
+    }
+}
+
+class Calculator {
+
+    // 8. Calculator using static methods
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+    static int subtract(int a, int b) {
+        return a - b;
+    }
+
+    static int multiply(int a, int b) {
+        return a * b;
+    }
+
+    static double divide(int a, int b) {
+        return (double) a / b;
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        // 1. Access static variable using class name
+        System.out.println("College: " + Student.college);
+
+        // 2. Create two objects with different instance values
+        Student s1 = new Student("Sree", 22);
+        Student s2 = new Student("Krishna", 21);
+
+        System.out.println("\nStudent 1 Details:");
+        s1.display();
+
+        System.out.println("\nStudent 2 Details:");
+        s2.display();
+
+        // Compare instance variable values across two objects
+        System.out.println("\nComparing Student Names:");
+        System.out.println(s1.name.equals(s2.name));
+
+        // 3. Call static welcome method using class name
+        System.out.println();
+        Student.welcome();
+
+        // 4. Display number of objects created
+        System.out.println();
+        Student.displayCount();
+
+        // 5. Static block executes automatically when Student class loads
+        // No separate method call is required.
+
+        // 6. Common college name is shared by both students
+        System.out.println("\nChanging College Name:");
+        Student.college = "ABC Engineering College";
+
+        System.out.println(s1.name + " College: " + s1.college);
+        System.out.println(s2.name + " College: " + s2.college);
+
+        // 7. Difference between static and instance methods
+        System.out.println("\nStatic Method:");
+        Student.welcome();
+
+        System.out.println("\nInstance Method:");
+        s1.display();
+
+        // 8. Calculator using static methods
+        int a = 20;
+        int b = 10;
+
+        System.out.println("\nCalculator Results:");
+
+        System.out.println("Addition: " + Calculator.add(a, b));
+        System.out.println("Subtraction: " + Calculator.subtract(a, b));
+        System.out.println("Multiplication: " + Calculator.multiply(a, b));
+        System.out.println("Division: " + Calculator.divide(a, b));
+    }
+}
