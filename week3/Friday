@@ -1,0 +1,102 @@
+class Student {
+    private String name;
+    private int marks;
+
+    Student(String name, int marks) {
+        this.name = name;
+        this.marks = marks;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getMarks() {
+        return marks;
+    }
+
+    public void setName(String name){
+        this.name=name;
+    }
+    public void setMarks(int marks){
+        if(marks>37){
+            this.marks=marks;
+        }
+    }
+}
+
+class Employee{
+    String name;
+    private int salary;
+    Employee(String n,int sal){
+        name=n;
+        salary=sal;
+    }
+    public void setSalary(int sal) {
+    if (sal >= 15000) {
+        salary = sal;
+    } else {
+        System.out.println("Invalid salary");
+    }
+}
+    public int getSalary(){
+        return salary;
+    }
+    
+}
+class Main {
+    public static void main(String[] args) {
+        Student s = new Student("Sree", 75);
+
+        System.out.println(s.getName());
+        System.out.println(s.getMarks());
+        s.setName("Satvika");
+        s.setMarks(45);
+        System.out.println(s.getName());
+        System.out.println(s.getMarks());
+        Employee e = new Employee("sree", 17000);
+        e.setSalary(7000);
+        System.out.println(e.name);
+        System.out.println(e.getSalary());
+            
+    }
+}
+
+
+class BankAccount {
+    private double balance = 1000;
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited: " + amount);
+        } else {
+            System.out.println("Invalid deposit amount");
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Withdrawn: " + amount);
+        } else {
+            System.out.println("Invalid withdrawal amount");
+        }
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount();
+
+        account.deposit(500);
+        account.withdraw(200);
+        account.deposit(-100);
+
+        System.out.println("Current Balance: " + account.getBalance());
+    }
+}
