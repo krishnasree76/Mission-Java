@@ -1,0 +1,154 @@
+class People{
+    String name;
+    void info(){
+        System.out.println("My name is "+name);
+    }
+}
+class Student extends People{
+    int cl;
+    void action(){
+        System.out.println("I am studying "+cl+" th class");
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Student s=new Student();
+        s.name="Krishna Sree";
+        s.cl=10;
+        s.info();
+        s.action();
+    }
+}
+class Vehicle{
+    void action(){
+        System.out.println("Vehicle started");
+    }
+}
+class Car extends Vehicle{
+    String name;
+    void info(){
+        System.out.println(name);
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Car c=new Car();
+        Car c1=new Car();
+        c.action();
+        c.name="BMW";
+        c1.name="Thar";
+        c.info();
+        c1.info();
+    }
+}
+class Employee {
+    String name = "Sree";
+
+    void display() {
+        System.out.println("Employee name: " + name);
+    }
+}
+
+class Manager extends Employee {
+    void work() {
+        System.out.println("I am a Manager");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Manager m = new Manager();
+
+        m.display();
+        m.work();
+    }
+}
+//multilevel
+// Grandparent Class
+class Animal {
+    void eat() {
+        System.out.println("Eating...");
+    }
+}
+
+// Parent Class inheriting from Animal
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Barking...");
+    }
+}
+
+// Child Class inheriting from Dog (Multilevel Inheritance)
+class Puppy extends Dog {
+    void weep() {
+        System.out.println("Weeping...");
+    }
+}
+
+public class MultilevelInheritanceDemo {
+    public static void main(String[] args) {
+        Puppy myPuppy = new Puppy();
+        myPuppy.eat();  // Inherited from Grandparent (Animal)
+        myPuppy.bark(); // Inherited from Parent (Dog)
+        myPuppy.weep(); // Defined in Child (Puppy)
+    }
+}
+//hierical
+// Superclass (Parent)
+class Animal {
+    void eat() {
+        System.out.println("Eating...");
+    }
+}
+
+// Subclass 1
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Barking...");
+    }
+}
+
+// Subclass 2 inheriting from the same parent (Hierarchical Inheritance)
+class Cat extends Animal {
+    void meow() {
+        System.out.println("Meowing...");
+    }
+}
+
+public class HierarchicalInheritanceDemo {
+    public static void main(String[] args) {
+        Dog dog = new Dog();
+        dog.eat();  // Shared parent method
+        dog.bark(); // Specific Dog method
+
+        Cat cat = new Cat();
+        cat.eat();  // Shared parent method
+        cat.meow(); // Specific Cat method
+    }
+}
+
+class BankAccount{
+    double balance;
+    void deposit(int amount){
+        balance+=amount;
+    }
+    void displayBalance(){
+        System.out.println(balance);
+    }
+}
+class SavingsAccount extends BankAccount{
+    int interest;
+    void calculateInterest(int interest){
+        double intr=(balance*interest)/100;
+        System.out.println(intr);
+    }
+}
+class Main{
+    public static void main(String[] args){
+        SavingsAccount s= new SavingsAccount();
+        s.balance=1000;
+        s.deposit(500);
+        s.displayBalance();
+        s.calculateInterest(5);
+    }
+}
