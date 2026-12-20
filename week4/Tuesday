@@ -1,0 +1,130 @@
+
+class Person {
+
+    String name = "Parent Name";
+    int age;
+
+    // Parent constructor
+    Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+        System.out.println("Person constructor called");
+    }
+
+    void display() {
+        System.out.println("Person name: " + name);
+        System.out.println("Person age: " + age);
+    }
+
+    void show() {
+        System.out.println("This is parent class method");
+    }
+}
+
+// Student inherits Person
+class Student extends Person {
+
+    String name = "Child Name";
+    int rollNumber;
+
+    Student(String name, int age, int rollNumber) {
+
+        super(name, age);
+
+        this.rollNumber = rollNumber;
+
+        System.out.println("Student constructor called");
+    }
+
+    void displayDetails() {
+
+        // Access parent variable using super
+        System.out.println("Parent name: " + super.name);
+
+        // Access child variable using this
+        System.out.println("Child name: " + this.name);
+
+        // Access parent method using super
+        super.show();
+
+        System.out.println("Roll Number: " + this.rollNumber);
+    }
+}
+
+// Multilevel inheritance
+class CollegeStudent extends Student {
+
+    String collegeName;
+
+    CollegeStudent(String name, int age, int rollNumber,
+                   String collegeName) {
+
+        super(name, age, rollNumber);
+
+        this.collegeName = collegeName;
+
+        System.out.println("CollegeStudent constructor called");
+    }
+
+    void collegeDetails() {
+        System.out.println("College: " + this.collegeName);
+    }
+}
+
+// Employee parent class
+class Employee {
+
+    String name;
+    int id;
+
+    Employee(String name, int id) {
+        this.name = name;
+        this.id = id;
+
+        System.out.println("Employee constructor called");
+    }
+}
+
+// Manager child class
+class Manager extends Employee {
+
+    String department;
+
+    Manager(String name, int id, String department) {
+
+        super(name, id);
+
+        this.department = department;
+
+        System.out.println("Manager constructor called");
+    }
+
+    void displayManager() {
+        System.out.println("Employee Name: " + super.name);
+        System.out.println("Employee ID: " + super.id);
+        System.out.println("Department: " + this.department);
+    }
+}
+
+class Main {
+
+    public static void main(String[] args) {
+
+        System.out.println("----- Student Details -----");
+
+        CollegeStudent s1 = new CollegeStudent(
+            "Sree", 22, 101, "SVECW"
+        );
+
+        s1.displayDetails();
+        s1.collegeDetails();
+
+        System.out.println("\n----- Manager Details -----");
+
+        Manager m1 = new Manager(
+            "Krishna", 201, "Development"
+        );
+
+        m1.displayManager();
+    }
+}
