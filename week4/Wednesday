@@ -1,0 +1,106 @@
+class Animal{
+    void display(){
+        System.out.println("animal eats");
+    }
+}
+class Dog extends Animal{
+    @Override
+    void display(){
+        System.out.println("Dog says bow bow");
+    }
+}
+class Cat extends Animal{
+    @Override
+    void display(){
+        System.out.println("Cat says meow meow");
+    }
+}
+class Vehicle{
+    void start(){
+        System.out.println("vehicle starts");
+    }
+}
+class Car extends Vehicle{
+    @Override
+    void start(){
+        System.out.println("Bullet starts");
+    }
+}
+class Bike extends Vehicle{
+    @Override
+    void start(){
+        System.out.println("Thar Starts");
+    }
+}
+class Employee{
+    String name;
+    void calculateSalary(String name){
+        System.out.println(name+" has less salary than manager");
+    }
+}
+class Manager extends Employee{
+    String name;
+    @Override
+    void calculateSalary(String name){
+        System.out.println(name+" has more salary than normal employee");
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Animal a1=new Animal();
+        a1.display();
+        Animal d1=new Dog();
+        d1.display();
+        Animal c1=new Cat();
+        c1.display();
+        Vehicle c1=new Car();
+        c1.start();
+        Vehicle b1=new Bike();
+        b1.start();
+        Employee e1=new Employee();
+        e1.calculateSalary("Sree");
+        Employee m1=new Manager();
+        m1.calculateSalary("Uday");
+    }
+}
+
+
+class Payment {
+    void pay() {
+        System.out.println("Payment processing");
+    }
+}
+
+class UPIPayment extends Payment {
+    @Override
+    void pay() {
+        System.out.println("Payment done through UPI");
+    }
+}
+
+class CardPayment extends Payment {
+    @Override
+    void pay() {
+        System.out.println("Payment done through Card");
+    }
+}
+
+class CashPayment extends Payment {
+    @Override
+    void pay() {
+        System.out.println("Payment done through Cash");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Payment p1 = new UPIPayment();
+        Payment p2 = new CardPayment();
+        Payment p3 = new CashPayment();
+
+        p1.pay();
+        p2.pay();
+        p3.pay();
+    }
+}
