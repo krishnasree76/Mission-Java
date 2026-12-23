@@ -1,0 +1,106 @@
+interface Printable{
+    void printt();
+    static int area(int s){
+        return s*s;
+    }
+}
+class Copy implements Printable{
+    @Override
+    public void printt(){
+        System.out.println("Hi");
+    }
+}
+interface Animal {
+    void sound();
+    default void action(){
+        System.out.println("Every Animal Eats");
+    }
+}
+class Dog implements Animal{
+    public void sound(){
+        System.out.println("Dog says bow bow");
+    }
+}
+class Cat implements Animal{
+    public void sound(){
+        System.out.println("Cat says meow");
+    }
+}
+class Lion implements Animal{
+    public void sound(){
+        System.out.println("Lion Roars");
+    }
+}
+interface Vehicle {
+    void start();
+    void stop();
+}
+
+class Car implements Vehicle {
+
+    @Override
+    public void start() {
+        System.out.println("Car is starting");
+    }
+
+    @Override
+    public void stop() {
+        System.out.println("Car is stopping");
+    }
+}
+interface Payment {
+    void makePayment();
+}
+
+class UPI implements Payment {
+    @Override
+    public void makePayment() {
+        System.out.println("Payment completed through UPI");
+    }
+}
+
+class Card implements Payment {
+    @Override
+    public void makePayment() {
+        System.out.println("Payment completed through Card");
+    }
+}
+
+class Cash implements Payment {
+    @Override
+    public void makePayment() {
+        System.out.println("Payment completed through Cash");
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Printable p1=new Copy();
+        p1.printt();
+        int area=Printable.area(5);
+        System.out.println(area);
+        Animal d1=new Dog();
+        d1.sound();
+        d1.action();
+        Animal c1=new Cat();
+        c1.sound();
+        c1.action();
+        Animal l1=new Lion();
+        l1.sound();
+        l1.action();
+        Vehicle v1 = new Car();
+
+        v1.start();
+        v1.stop();
+        Payment p1 = new UPI();
+        Payment p2 = new Card();
+        Payment p3 = new Cash();
+
+        p1.makePayment();
+        p2.makePayment();
+        p3.makePayment();
+    }
+}
+
+
+
+
