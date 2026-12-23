@@ -1,0 +1,110 @@
+abstract class Animal {
+    abstract void sound();
+}
+class Dog extends Animal{
+    @Override
+    void sound(){
+        System.out.println("Dog says bow bow");
+    }
+}
+abstract class Shape{
+    String name;
+    public Shape(String name){
+        this.name=name;
+    }
+    abstract void calculateArea();
+}
+class Rectangle extends Shape{
+    public Rectangle(String name){
+        super(name);
+    }
+    void display(String name){
+        System.out.println(name);
+    }
+    @Override
+    void calculateArea(){
+        int length=12,breadth=14;
+        int area;
+        area=length*breadth;
+        System.out.println(area);
+    }
+}
+class Circle extends Shape{
+    public Circle(String name){
+        super(name);
+    }
+    @Override
+    void calculateArea(){
+        int radius=7;
+        int area;
+        area=radius*radius;
+        System.out.println(area);
+    }
+}
+abstract class Vehicle{
+    abstract void start();
+    abstract void stop();
+}
+class Bike extends Vehicle{
+    @Override
+    void start(){
+        System.out.println(" Bike starts when we on the key");
+    }
+    @Override
+    void stop(){
+        System.out.println(" Bike stops when we off the key");
+    }
+}
+abstract class Employee{
+    String name;
+    public Employee(String name){
+        this.name=name;
+        System.out.println(name);
+    }
+    abstract void calculateSalary();
+}
+class Emp extends Employee{
+    public Emp(String name){
+        super(name);
+        System.out.println(name);
+    }
+    void calculateSalary(){
+        System.out.println(name+" get 30,000 salary");
+    }
+}
+abstract class Bank{
+    abstract void actype();
+}
+class SavingAccount extends Bank{
+    void actype(){
+        System.out.println("This is Saving Bank Account");
+    }
+}
+class CurrentAccount extends Bank{
+    void actype(){
+        System.out.println("This is Current Account");
+    }
+}
+class Main {
+    public static void main(String[] args) {
+        Animal d1=new Dog();
+        d1.sound();
+        Shape r1=new Rectangle("Rectangle");
+        r1.calculateArea();
+        Rectangle r2=new Rectangle("Circle");
+        r2.display("Circle");
+        Shape c1=new Circle("Circle");
+        c1.calculateArea();
+        Vehicle v1=new Bike();
+        v1.start();
+        v1.stop();
+        Employee e1=new Emp("Krishna Sree");
+        e1.calculateSalary();
+        Bank s1=new SavingAccount();
+        s1.actype();
+        Bank c1=new CurrentAccount();
+        c1.actype();
+        
+        
+    }
+}
