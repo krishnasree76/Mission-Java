@@ -1,0 +1,54 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        //ArithmeticException.
+        int a=10;
+        int b=0;
+        int result=a/b;
+        System.out.println(result);
+        //ArrayIndexOutOfBoundsException.
+        int[] a1={1,2,3};
+        System.out.println(a1[5]);
+        //NullPointerException.
+        String s=null;
+        System.out.println(s.length());
+        //NumberFormatException.
+        String input = "abc";
+        int value = Integer.parseInt(input);
+        System.out.println(value);
+        //InputMismatchException 
+        Scanner sc = new Scanner(System.in);
+        int a=sc.nextInt();
+
+    }
+}
+
+//Checked & Unchecked Exceptions
+import java.io.*;
+class Main {
+    public static void main(String[] args) {
+
+        // Checked Exception
+        try {
+            FileReader file = new FileReader("test.txt");
+            System.out.println("File opened successfully");
+            file.close();
+        }
+        catch (IOException e) {
+            System.out.println("Checked Exception: " + e);
+        }
+
+        // Unchecked Exception
+        try {
+            int a = 10;
+            int b = 0;
+
+            int result = a / b;
+
+            System.out.println(result);
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Unchecked Exception: " + e);
+        }
+    }
+}
